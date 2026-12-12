@@ -9,7 +9,7 @@ import type { NextRequest } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-const HOP_BY_HOP = ["host", "connection", "content-length", "transfer-encoding", "accept-encoding"];
+const HOP_BY_HOP = ["host", "connection", "content-length", "transfer-encoding", "accept-encoding", "expect", "keep-alive", "upgrade"];
 
 async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params;

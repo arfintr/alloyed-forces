@@ -116,6 +116,29 @@ class Store:
     def list_pushes(self, ws: str, device_id: str) -> list[dict]:
         return [json.loads(r) for r in self._rows(ws, "push", device_id, newest_first=True)]
 
+    # --- robots (the agent pipeline's per-robot record; artifacts live as files, see robots/files.py) ---
+    def put_robot(self, ws: str, robot: dict) -> None:
+        self._replace(ws, "robot", robot["id"], json.dumps(robot))
+
+    def get_robot(self, ws: str, robot_id: str) -> dict | None:
+        rows = self._rows(ws, "robot", robot_id, limit=1, newest_first=True)
+        return json.loads(rows[0]) if rows else None
+
+    def list_robots(self, ws: str) -> list[dict]:
+        return [json.loads(r) for r in self._rows(ws, "robot")]
+
+    def delete_robot(self, ws: str, robot_id: str) -> None:
+        with self._lock, self._db:
+            self._db.execute("DELETE FROM records WHERE workspace=? AND kind='robot' AND key=?", (ws, robot_id))
+
+    # --- finished background jobs (event logs) ---
+    def put_job(self, ws: str, job_id: str, view: dict) -> None:
+        self._replace(ws, "job", job_id, json.dumps(view))
+
+    def get_job(self, ws: str, job_id: str) -> dict | None:
+        rows = self._rows(ws, "job", job_id, limit=1, newest_first=True)
+        return json.loads(rows[0]) if rows else None
+
     # --- workspace settings (incl. per-workspace API keys) ---
     def get_settings(self, ws: str) -> WorkspaceSettings:
         return self._one(ws, "settings", "", WorkspaceSettings) or WorkspaceSettings()

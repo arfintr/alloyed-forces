@@ -26,7 +26,7 @@ export function getWorkspaceId(): string {
 }
 
 export function shareLink(): string {
-  return `${window.location.origin}/dashboard?ws=${getWorkspaceId()}`;
+  return `${window.location.origin}/robots?ws=${getWorkspaceId()}`;
 }
 
 export function resetWorkspace(): void {

@@ -16,6 +16,36 @@ Onboarding (photos + model name)
    TwinArtifact (device + failure map + latest diagnosis) ─► Alloy (MCP) / Antioch
 ```
 
+## Morpheus: the working agent pipeline (`/robots`)
+
+The Next.js app's **Fleet → Add robot** flow is the working version of the demo flow (`viewer/flow-v4.html`), built on
+the robot-agnostic prompt pack in [`prompts/agent_pipeline_prompts.yaml`](prompts/agent_pipeline_prompts.yaml). Each step is a
+real Gemini agent stage running as a background job whose events stream into the UI:
+
+| Step | What runs (API `apps/api/app/robots/pipeline.py`) |
+|---|---|
+| 1. Onboarding | Scan a local docs/CAD folder (URDF → real 3D twin, STL/STEP, PDFs, renders) and uploaded docs · **research agent** with Google Search (CAD repos, datasheets, BOM, known issues) · parts catalog · **parallel part-research agents** · FMEA failure tree (1B) |
+| 2. Real-Sync (red pill) | Upload photos → dedupe + parallel part tagging (2C) · as-built wiring/add-ons (2A) · missing-photo plan (2B) |
+| 3. Failure Map | Radial tree coloured by the latest inspection; selecting a mode flashes its links on the URDF twin |
+| 4. Diagnose | Parallel per-photo inspection (4A) · cross-image validation + severity/TTF ranking (4B) · boxed evidence photos (4C) |
+| 5. Forecast | Hours-to-failure timeline, maintenance plan and design feedback |
+| 6. I have this problem | L0→L3 live debug turns · **incident MCAP** (robot, tree, findings, evidence, conversation, telemetry) pushed to Alloy |
+| 7. Fleet & Alloy | Push the whole robot bundle + snapshot MCAP to Alloy Storage |
+
+**Keys are entered in the app** (Settings & keys): Gemini, Alloy and Antioch keys are verified on save, stored per workspace in
+the API's local database under `DATA_DIR` (git-ignored), and only shown masked. Nothing is read from the repo.
+
+Run it locally (two terminals, or the `morpheus-api` / `morpheus-web` entries in `.claude/launch.json`):
+
+```bash
+cd apps/api && uv venv --python 3.12 .venv && uv pip install --python .venv -r requirements.txt
+apps/api/.venv/Scripts/python -m uvicorn app.main:app --app-dir apps/api --port 8000   # from the repo root
+npm install && npm run dev:web                                                          # → http://localhost:3000/robots
+```
+
+`apps/api/tests/test_robots.py` runs the whole pipeline offline with a fake Gemini (onboard from the SO-101 CAD folder,
+real photos, diagnose, debug, MCAP read back with the official reader).
+
 ## Repo layout
 
 ```

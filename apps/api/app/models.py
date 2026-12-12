@@ -150,6 +150,9 @@ class WorkspaceSettings(BaseModel):
     """Per-workspace config. Stored server-side; keys are never returned unmasked."""
     alloy_api_key: str | None = None
     antioch_api_key: str | None = None
+    gemini_api_key: str | None = None
+    gemini_model: str | None = None          # vision / reasoning model, e.g. gemini-2.5-flash
+    gemini_research_model: str | None = None # model used with Google Search grounding
 
 
 def mask_key(key: str | None) -> str | None:

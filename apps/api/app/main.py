@@ -5,9 +5,9 @@ load_dotenv(find_dotenv(usecwd=True))  # nearest .env walking up from cwd (repo 
 from fastapi import FastAPI  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
-from .routers import dashboard, debug, devices, diagnose, failure_map, integrations, onboarding, reports, settings, sync  # noqa: E402
+from .routers import dashboard, debug, devices, diagnose, failure_map, integrations, onboarding, reports, robots, settings, sync  # noqa: E402
 
-app = FastAPI(title="Alloyed Forces API", version="0.1.0")
+app = FastAPI(title="Morpheus API", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -16,7 +16,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for r in (settings, onboarding, devices, sync, failure_map, diagnose, dashboard, debug, reports, integrations):
+for r in (settings, robots, onboarding, devices, sync, failure_map, diagnose, dashboard, debug, reports, integrations):
     app.include_router(r.router)
 
 

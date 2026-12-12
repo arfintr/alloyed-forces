@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 
-export const metadata = { title: "Alloyed Forces", description: "Robot digital twins & failure diagnosis" };
+export const metadata = { title: "Morpheus", description: "Robot digital twins, failure trees and live diagnosis" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

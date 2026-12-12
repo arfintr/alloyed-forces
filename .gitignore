@@ -20,6 +20,7 @@ __pycache__/
 
 # uploads & local data
 apps/api/data/
+/data/
 .DS_Store
 
 # viewer local annotation backups

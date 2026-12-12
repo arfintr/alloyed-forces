@@ -18,12 +18,15 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python UV_LINK_MODE=copy \
     NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 \
     PYTHONUNBUFFERED=1 DATA_DIR=/data
+# fonts for the annotated evidence photos
+RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
 WORKDIR /srv
 COPY apps/api/requirements.txt api/requirements.txt
 RUN uv venv --python 3.12 /opt/venv && uv pip install --python /opt/venv/bin/python -r api/requirements.txt
 COPY apps/api/app api/app
 COPY --from=web /repo/apps/web/.next/standalone web/
 COPY --from=web /repo/apps/web/.next/static web/apps/web/.next/static
+COPY --from=web /repo/apps/web/public web/apps/web/public
 COPY deploy/start.sh /srv/start.sh
 # Whatever start command Railway has saved (none, `npm start`, or
 # `npm start --workspace=@alloyed-forces/web` from its old Node auto-build), it ends up in start.sh.

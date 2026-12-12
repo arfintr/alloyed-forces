@@ -51,4 +51,7 @@ export interface WorkspaceSettingsView {
   workspace_id: string;
   alloy_api_key: string | null;    // masked, e.g. "ak_…903H"
   antioch_api_key: string | null;
+  gemini_api_key: string | null;   // masked
+  gemini_model: string;
+  gemini_research_model: string;
 }

@@ -36,7 +36,7 @@ export const api = {
   integrations: () => req<IntegrationStatus[]>("/integrations"),
   artifactUrl: (id: string) => `${API_URL}/devices/${id}/artifact?ws=${getWorkspaceId()}`,
   settings: () => req<WorkspaceSettingsView>("/settings"),
-  updateSettings: (body: { alloy_api_key?: string; antioch_api_key?: string }) =>
+  updateSettings: (body: { alloy_api_key?: string; antioch_api_key?: string; gemini_api_key?: string; gemini_model?: string; gemini_research_model?: string }) =>
     req<WorkspaceSettingsView>("/settings", json(body, "PUT")),
   pushArtifact: (id: string, name: string) =>
     req<PushReceipt>(`/devices/${id}/integrations/${name}/push`, { method: "POST" }),

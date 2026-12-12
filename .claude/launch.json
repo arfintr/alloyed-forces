@@ -1,6 +1,40 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "so101-viewer", "runtimeExecutable": "python", "runtimeArgs": ["viewer/serve.py", "8765"], "port": 8765, "url": "http://127.0.0.1:8765" }
+    {
+      "name": "so101-viewer",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "viewer/serve.py",
+        "8765"
+      ],
+      "port": 8765,
+      "url": "http://127.0.0.1:8765"
+    },
+    {
+      "name": "morpheus-api",
+      "runtimeExecutable": "apps/api/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "app.main:app",
+        "--app-dir",
+        "apps/api",
+        "--port",
+        "8000"
+      ],
+      "port": 8000,
+      "url": "http://localhost:8000"
+    },
+    {
+      "name": "morpheus-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:web"
+      ],
+      "port": 3000,
+      "url": "http://localhost:3000"
+    }
   ]
 }
